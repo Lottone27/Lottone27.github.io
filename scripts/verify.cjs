@@ -43,7 +43,7 @@ for (const name of pages) {
 assert.equal(fs.readFileSync(path.join(root,'index.html'),'utf8'),fs.readFileSync(path.join(root,'portfolio.html'),'utf8'),'Entry pages must match');
 assert.equal(fs.readFileSync(path.join(root,'assets/fonts/PretendardVariable.woff2')).subarray(0,4).toString(),'wOF2','Font must be a valid WOFF2 file');
 assert.ok(fs.existsSync(path.join(root,'assets/fonts/OFL.txt')),'Font license required');
-for(const name of ['renewal.css','case-study.css']) {
+for(const name of ['renewal.css','case-study.css','presentation.css']) {
   const css=fs.readFileSync(path.join(root,'css',name),'utf8');
   assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,name+' brace mismatch');
   for(const m of css.matchAll(/url\(['"]?([^'"\)]+)['"]?\)/g)) if(!fs.existsSync(path.resolve(root,'css',m[1]))) errors.push(name+': missing '+m[1]);
